@@ -1,0 +1,178 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+  transition: background 0.6s ease, color 0.6s ease;
+}
+
+body {
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  min-height: 100vh;       
+  position: relative;      
+  overflow: hidden;        
+}
+
+body.light {
+  background: linear-gradient(135deg, #f3ecff, #e6d9ff);
+  color: #333;
+}
+
+
+body.dark {
+  background: linear-gradient(135deg, #1b102e, #2a1458);
+  color: #eee;
+}
+
+.bg-glow {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(170,140,255,0.35), transparent 60%);
+  animation: glowPulse 6s ease-in-out infinite;
+  z-index: -1;
+}
+
+body.dark .bg-glow {
+  background: radial-gradient(circle, rgba(130,90,255,0.25), transparent 65%);
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  font-size: 22px;
+  background: rgba(255,255,255,0.85);
+  border: none;
+  border-radius: 50%;
+  padding: 10px 12px;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  transition: background 0.4s ease;
+}
+
+body.dark .theme-toggle {
+  background: rgba(40,20,80,0.9);
+  color: #fff;
+}
+
+.ramadan-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 30px;
+  padding: 50px 35px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(130, 90, 200, 0.25);
+  animation: cardFade 1.2s ease;
+}
+
+body.dark .ramadan-card {
+  background: rgba(35, 18, 75, 0.92);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+}
+
+.crescent {
+  font-size: 42px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.heading {
+  font-size: 32px;
+  color: #6a4bcf;
+  margin-bottom: 5px;
+}
+
+body.dark .heading {
+  color: #d6c8ff;
+}
+
+.subheading {
+  font-size: 15px;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+.kaaba {
+  font-size: 70px;
+  margin: 15px 0;
+  animation: kaabaPulse 2.5s ease-in-out infinite;
+}
+
+.countdown {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+
+.time-box {
+  flex: 1 1 20%;
+  min-width: 60px;
+  background: linear-gradient(145deg, #ede4ff, #d9c9ff);
+  border-radius: 20px;
+  padding: 15px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: highlight 2s ease-in-out infinite;
+  box-shadow: 0 8px 20px rgba(130, 90, 200, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.time-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(130, 90, 200, 0.45);
+}
+
+body.dark .time-box {
+  background: linear-gradient(145deg, #3a247a, #24124d);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.time-box span {
+  font-size: 24px;
+  font-weight: bold;
+  color: #6a4bcf;
+}
+
+body.dark .time-box span {
+  color: #e2d9ff;
+}
+
+.time-box small {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 5px;
+}
+
+.dua-animated {
+  font-size: 16px;
+  margin-top: 22px;
+}
+
+.dua-animated span {
+  background: linear-gradient(
+    90deg,
+    #d4af37,
+    #f7e27c,
+    #2e8b57,
+    #d4af37
+  );
+  background-size: 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientFlow 5s ease-in-out infinite, glowGold 3s infinite;
+}
+
+@keyframes glowPulse { 50% { opacity: 1; } }
+@keyframes cardFade { from { opacity: 0; transform: scale(0.9); } }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes kaabaPulse { 50% { transform: scale(1.08); } }
+@keyframes highlight { 50% { box-shadow: 0 15px 30px rgba(130,90,200,0.45); } }
+@keyframes gradientFlow { 50% { background-position: 100%; } }
+@keyframes glowGold { 50% { text-shadow: 0 0 14px rgba(212,175,55,0.7); } }
